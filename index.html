@@ -1,0 +1,577 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Random True Facts</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <style>
+    :root {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: #022c22;
+      color: #ecfdf5;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: radial-gradient(circle at top, #064e3b 0, #022c22 45%, #020617 100%);
+    }
+
+    .app {
+      max-width: 900px;
+      width: 100%;
+      margin: 24px;
+      padding: 24px 22px 26px;
+      border-radius: 20px;
+      background: rgba(6, 78, 59, 0.96);
+      box-shadow:
+        0 24px 60px rgba(0, 0, 0, 0.7),
+        0 0 0 1px rgba(34, 197, 94, 0.35);
+      border: 1px solid rgba(16, 185, 129, 0.5);
+      backdrop-filter: blur(14px);
+    }
+
+    .app-header {
+      margin-bottom: 16px;
+    }
+
+    .app-title {
+      font-size: 1.6rem;
+      font-weight: 700;
+      letter-spacing: 0.03em;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .sparkle {
+      font-size: 1.4rem;
+    }
+
+    .badge {
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      padding: 2px 9px;
+      border-radius: 999px;
+      border: 1px solid rgba(34, 197, 94, 0.9);
+      color: #bbf7d0;
+      background: rgba(6, 78, 59, 0.98);
+    }
+
+    .app-subtitle {
+      font-size: 0.86rem;
+      color: #a7f3d0;
+      margin-top: 4px;
+    }
+
+    /* FORM */
+
+    #search-form {
+      margin-top: 6px;
+      margin-bottom: 18px;
+    }
+
+    .field-wrapper {
+      width: 100%;
+    }
+
+    label {
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: #6ee7b7;
+      margin-bottom: 4px;
+      display: inline-block;
+    }
+
+    input[type="text"] {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 999px;
+      border: 1px solid rgba(45, 212, 191, 0.9);
+      background: rgba(6, 46, 37, 0.98);
+      color: #ecfdf5;
+      outline: none;
+      font-size: 0.95rem;
+    }
+
+    input[type="text"]::placeholder {
+      color: #6b7280;
+    }
+
+    input[type="text"]:focus {
+      border-color: #22c55e;
+      box-shadow:
+        0 0 0 1px rgba(22, 163, 74, 0.6),
+        0 0 20px rgba(34, 197, 94, 0.35);
+    }
+
+    .buttons-row {
+      margin-top: 10px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    button {
+      border-radius: 999px;
+      border: 1px solid transparent;
+      cursor: pointer;
+      font-size: 0.9rem;
+      padding: 9px 16px;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-weight: 500;
+      background: linear-gradient(135deg, #16a34a, #22c55e);
+      color: #ecfdf5;
+      white-space: nowrap;
+      transition: transform 0.08s ease, box-shadow 0.08s ease, filter 0.08s ease;
+    }
+
+    button.secondary {
+      background: transparent;
+      border-color: rgba(45, 212, 191, 0.75);
+      color: #a7f3d0;
+    }
+
+    button:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+      transform: none;
+      box-shadow: none;
+    }
+
+    button:hover:not(:disabled) {
+      filter: brightness(1.06);
+      transform: translateY(-1px);
+      box-shadow: 0 10px 22px rgba(22, 163, 74, 0.5);
+    }
+
+    .message {
+      font-size: 0.8rem;
+      min-height: 18px;
+      margin-top: 6px;
+      color: #fed7aa;
+    }
+
+    /* MAIN LAYOUT */
+
+    .main-layout {
+      display: grid;
+      grid-template-columns: 3fr 2fr;
+      gap: 16px;
+      margin-top: 4px;
+    }
+
+    @media (max-width: 768px) {
+      .main-layout {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .card {
+      background: radial-gradient(circle at top left, #064e3b 0, #022c22 70%);
+      border-radius: 18px;
+      border: 1px solid rgba(34, 197, 94, 0.55);
+      padding: 14px 14px 16px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .card::before {
+      content: "";
+      position: absolute;
+      inset: -35%;
+      background: radial-gradient(circle at top left, rgba(34, 197, 94, 0.35), transparent 60%);
+      opacity: 0.9;
+      pointer-events: none;
+      mix-blend-mode: screen;
+    }
+
+    .card-inner {
+      position: relative;
+      z-index: 1;
+    }
+
+    .card-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
+    }
+
+    .card-title {
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: #a7f3d0;
+    }
+
+    .tag {
+      font-size: 0.75rem;
+      color: #bbf7d0;
+    }
+
+    .card-body {
+      font-size: 0.95rem;
+    }
+
+    .fact-card {
+      min-height: 130px;
+      display: none;
+    }
+
+    .fact-card.visible {
+      display: block;
+    }
+
+    .fact-text {
+      font-size: 1.02rem;
+      line-height: 1.55;
+    }
+
+    .fact-text strong {
+      color: #bbf7d0;
+    }
+
+    .fact-text em {
+      color: #d9f99d;
+    }
+
+    .fact-meta {
+      margin-top: 10px;
+      font-size: 0.8rem;
+      color: #a7f3d0;
+      display: flex;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .hint {
+      font-size: 0.8rem;
+      color: #a7f3d0;
+    }
+
+    .top-list {
+      list-style: none;
+      padding-left: 0;
+      margin: 8px 0 0;
+      font-size: 0.9rem;
+    }
+
+    .top-list li {
+      padding: 6px 0;
+      display: flex;
+      justify-content: space-between;
+      border-bottom: 1px dashed rgba(16, 185, 129, 0.6);
+    }
+
+    .top-list li:last-child {
+      border-bottom: none;
+    }
+
+    .top-list li span.word {
+      color: #ecfdf5;
+    }
+
+    .top-list li span.count {
+      font-size: 0.8rem;
+      color: #6ee7b7;
+    }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <header class="app-header">
+      <div class="app-title">
+        <span class="sparkle">🍀</span>
+        Random True Facts
+        <span class="badge">Name • Place • Animal • Thing</span>
+      </div>
+      <div class="app-subtitle">
+        Type any <strong>noun</strong> (name, place, animal, thing). Click <strong>Go</strong> to get a true fact
+        about that word. Click <strong>Refresh</strong> to see a different sentence from the same article.
+      </div>
+    </header>
+
+    <form id="search-form">
+      <div class="field-wrapper">
+        <label for="query">Enter a word</label>
+        <input
+          id="query"
+          type="text"
+          placeholder="e.g. Tiger, London, Rahul, Laptop"
+          autocomplete="off"
+        />
+      </div>
+
+      <div class="buttons-row">
+        <button type="submit" id="go-btn">➜ Go</button>
+        <button type="button" id="refresh-btn" class="secondary" disabled>⟳ Refresh fact</button>
+      </div>
+
+      <div class="message" id="message"></div>
+    </form>
+
+    <div class="main-layout">
+      <!-- FACT PANEL -->
+      <section class="card fact-card" id="fact-card">
+        <div class="card-inner">
+          <div class="card-header">
+            <div class="card-title">Random true fact</div>
+            <div class="tag" id="fact-tag">Source: Web</div>
+          </div>
+          <div class="card-body">
+            <div class="fact-text" id="fact-text"></div>
+            <div class="fact-meta" id="fact-meta"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- TOP SEARCHES -->
+      <section class="card">
+        <div class="card-inner">
+          <div class="card-header">
+            <div class="card-title">Top 5 most searched words</div>
+          </div>
+          <div class="card-body">
+            <p class="hint">
+              Based on how many times each word was searched in this browser.
+            </p>
+            <ul class="top-list" id="top-searches">
+              <li><span class="word">No searches yet</span><span class="count">—</span></li>
+            </ul>
+          </div>
+        </div>
+      </section>
+    </div>
+  </div>
+
+  <script>
+    let searchCounts = {};
+    let currentWord = "";
+    let sentenceCache = {}; // { wordLower: [sentences...] }
+    let lastSentenceIndex = {}; // to avoid repeating the same sentence on refresh
+
+    const queryInput = document.getElementById("query");
+    const messageEl = document.getElementById("message");
+    const factCard = document.getElementById("fact-card");
+    const factTextEl = document.getElementById("fact-text");
+    const factMetaEl = document.getElementById("fact-meta");
+    const factTagEl = document.getElementById("fact-tag");
+    const topListEl = document.getElementById("top-searches");
+    const refreshBtn = document.getElementById("refresh-btn");
+    const goBtn = document.getElementById("go-btn");
+    const form = document.getElementById("search-form");
+
+    function showMessage(text, type = "error") {
+      messageEl.textContent = text || "";
+      if (!text) return;
+      messageEl.style.color = type === "error" ? "#fed7aa" : "#bbf7d0";
+    }
+
+    function saveSearchCounts() {
+      try {
+        localStorage.setItem("searchCounts", JSON.stringify(searchCounts));
+      } catch (e) {}
+    }
+
+    function loadSearchCounts() {
+      try {
+        const raw = localStorage.getItem("searchCounts");
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (parsed && typeof parsed === "object") {
+            searchCounts = parsed;
+          }
+        }
+      } catch (e) {
+        searchCounts = {};
+      }
+      updateTopSearches();
+    }
+
+    function updateTopSearches() {
+      topListEl.innerHTML = "";
+
+      const entries = Object.entries(searchCounts);
+      if (entries.length === 0) {
+        const li = document.createElement("li");
+        li.innerHTML = "<span class='word'>No searches yet</span><span class='count'>—</span>";
+        topListEl.appendChild(li);
+        return;
+      }
+
+      entries.sort((a, b) => {
+        if (b[1] !== a[1]) return b[1] - a[1];
+        return a[0].localeCompare(b[0]);
+      });
+
+      entries.slice(0, 5).forEach(([word, count]) => {
+        const li = document.createElement("li");
+        const wordSpan = document.createElement("span");
+        wordSpan.className = "word";
+        wordSpan.textContent = word;
+
+        const countSpan = document.createElement("span");
+        countSpan.className = "count";
+        countSpan.textContent = `${count} search${count > 1 ? "es" : ""}`;
+
+        li.appendChild(wordSpan);
+        li.appendChild(countSpan);
+        topListEl.appendChild(li);
+      });
+    }
+
+    function showGeniusFact() {
+      factTextEl.innerHTML =
+        `You are genius 🤯 – there are no ready-made facts about this word yet!`;
+      factMetaEl.textContent = `Word: "${currentWord}" • No specific article found.`;
+      factTagEl.textContent = "Unique mind detected";
+      factCard.classList.add("visible");
+      showMessage("");
+    }
+
+    function splitIntoSentences(text) {
+      // Simple sentence splitter
+      return text
+        .split(/(?<=[.!?])\s+/)
+        .map(s => s.trim())
+        .filter(s => s.length > 20);
+    }
+
+    async function fetchWikipediaSentences(term) {
+      const url = `https://en.wikipedia.org/api/rest_v1/page/summary/${encodeURIComponent(term)}`;
+
+      const response = await fetch(url);
+      if (!response.ok) {
+        return null;
+      }
+      const data = await response.json();
+
+      if (data.type === "disambiguation" || !data.extract) {
+        return null;
+      }
+
+      const extract = (data.extract || "").replace(/\s+/g, " ").trim();
+      if (!extract) return null;
+
+      const sentences = splitIntoSentences(extract);
+      return sentences.length ? sentences : null;
+    }
+
+    function pickSentence(wordKey) {
+      const sentences = sentenceCache[wordKey];
+      if (!sentences || !sentences.length) return null;
+
+      if (sentences.length === 1) {
+        lastSentenceIndex[wordKey] = 0;
+        return sentences[0];
+      }
+
+      let idx;
+      const lastIdx = lastSentenceIndex[wordKey];
+      do {
+        idx = Math.floor(Math.random() * sentences.length);
+      } while (sentences.length > 1 && idx === lastIdx);
+
+      lastSentenceIndex[wordKey] = idx;
+      return sentences[idx];
+    }
+
+    function showFactFromCache() {
+      const wordKey = currentWord.toLowerCase();
+      const sentence = pickSentence(wordKey);
+
+      if (!sentence) {
+        showGeniusFact();
+        return;
+      }
+
+      factTextEl.innerHTML = `<strong>Fact about "${currentWord}":</strong> ${sentence}`;
+      factMetaEl.innerHTML = `
+        <span>Word: "${currentWord}"</span>
+        <span>Source: Wikipedia</span>
+      `;
+      factTagEl.textContent = "Source: Wikipedia";
+      factCard.classList.add("visible");
+      showMessage("");
+    }
+
+    function setLoading(isLoading) {
+      goBtn.disabled = isLoading;
+      refreshBtn.disabled = isLoading || !currentWord;
+      queryInput.disabled = isLoading;
+    }
+
+    async function handleSearch(event) {
+      if (event) event.preventDefault();
+
+      const raw = (queryInput.value || "").trim();
+      if (!raw) {
+        showMessage("Please enter a name, place, animal, or thing first.");
+        return;
+      }
+
+      currentWord = raw;
+      const key = raw.toLowerCase();
+
+      // Count this search
+      if (!searchCounts[key]) {
+        searchCounts[key] = 0;
+      }
+      searchCounts[key] += 1;
+      saveSearchCounts();
+      updateTopSearches();
+
+      setLoading(true);
+      showMessage(`Looking up true facts about "${currentWord}"...`, "info");
+      factTagEl.textContent = "Searching…";
+
+      try {
+        const sentences = await fetchWikipediaSentences(currentWord);
+        if (!sentences) {
+          sentenceCache[key] = [];
+          showGeniusFact();
+        } else {
+          sentenceCache[key] = sentences;
+          showFactFromCache();
+        }
+      } catch (e) {
+        sentenceCache[key] = [];
+        showGeniusFact();
+      }
+
+      refreshBtn.disabled = false;
+      setLoading(false);
+    }
+
+    function handleRefresh() {
+      if (!currentWord) return;
+      const key = currentWord.toLowerCase();
+
+      if (!sentenceCache[key] || !sentenceCache[key].length) {
+        showGeniusFact();
+        return;
+      }
+
+      showMessage(`New fact for "${currentWord}"`, "info");
+      showFactFromCache();
+    }
+
+    form.addEventListener("submit", handleSearch);
+    refreshBtn.addEventListener("click", handleRefresh);
+
+    // Initial load
+    loadSearchCounts();
+  </script>
+</body>
+</html>
